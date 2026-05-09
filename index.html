@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wokwi — Guia de Referência | Inteli Hackathon</title>
+<style>
+  :root {
+    --inteli-purple-dark: #2D1569;
+    --inteli-purple-mid:  #6030B0;
+    --inteli-purple-light:#9B7AE0;
+    --inteli-purple-pale: #E8DCFF;
+    --inteli-red:         #E04040;
+    --inteli-bg:          #EFEFEF;
+    --inteli-card:        #FFFFFF;
+    --inteli-text:        #1A1535;
+    --inteli-text-mid:    #4A4468;
+    --inteli-text-light:  #8B86A8;
+    --inteli-border:      #DDDDE8;
+    --tool-accent:        #0077B6; /* Wokwi accent: electric blue */
+    --tool-accent-2:      #00B4D8; /* Wokwi secondary: cyan */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--inteli-bg);
+    color: var(--inteli-text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  .layout { display: grid; grid-template-columns: 280px 1fr; max-width: 1320px; margin: 0 auto; }
+
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--inteli-purple-dark);
+    color: white; padding: 28px 0;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+  }
+  .sidebar-brand { padding: 0 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .sidebar-brand .logo {
+    font-weight: 800; font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    color: white; display: flex; align-items: center; gap: 6px;
+  }
+  .sidebar-brand .logo::after {
+    content: ""; width: 6px; height: 6px; background: var(--inteli-red); border-radius: 50%;
+  }
+  .sidebar-brand .subtitle { font-size: 11px; opacity: 0.7; margin-top: 6px; letter-spacing: 0.5px; }
+
+  .sidebar-tool {
+    padding: 22px 24px; background: rgba(255,255,255,0.04);
+    border-left: 4px solid var(--tool-accent); margin: 18px 0 8px;
+  }
+  .sidebar-tool .tool-name { font-size: 22px; font-weight: 800; }
+  .sidebar-tool .tool-tag { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+
+  .toc-label {
+    padding: 18px 24px 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; opacity: 0.55;
+  }
+  .toc { list-style: none; }
+  .toc li a {
+    display: block; padding: 8px 24px 8px 24px; color: rgba(255,255,255,0.78);
+    text-decoration: none; font-size: 14px; border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .toc li a:hover { color: white; background: rgba(255,255,255,0.05); border-left-color: var(--tool-accent); }
+
+  .content { padding: 48px 56px 80px; max-width: 880px; }
+  .content > section { margin-bottom: 56px; scroll-margin-top: 24px; }
+
+  .doc-header {
+    margin-bottom: 40px; padding-bottom: 28px;
+    border-bottom: 1px solid var(--inteli-border);
+  }
+  .doc-header .breadcrumb {
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--inteli-text-light); margin-bottom: 12px;
+  }
+  .doc-header h1 {
+    font-size: 44px; font-weight: 800; margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--tool-accent) 0%, var(--tool-accent-2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .doc-header .lead {
+    font-size: 18px; color: var(--inteli-text-mid); font-weight: 400; max-width: 640px;
+  }
+  .doc-header::after {
+    content: ""; display: block; width: 56px; height: 3px;
+    background: var(--inteli-red); margin-top: 24px;
+  }
+
+  h2 {
+    font-size: 28px; font-weight: 800; color: var(--inteli-purple-dark);
+    margin-bottom: 18px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--inteli-purple-pale);
+  }
+  h3 {
+    font-size: 20px; font-weight: 700; color: var(--inteli-purple-mid);
+    margin: 28px 0 12px;
+  }
+  h4 {
+    font-size: 16px; font-weight: 700; color: var(--inteli-text);
+    margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  p { margin-bottom: 14px; color: var(--inteli-text); }
+  ul, ol { margin: 10px 0 16px 22px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--inteli-purple-dark); font-weight: 700; }
+  code {
+    font-family: "SF Mono", "Monaco", "Consolas", monospace;
+    background: var(--inteli-purple-pale); color: var(--inteli-purple-dark);
+    padding: 2px 6px; border-radius: 4px; font-size: 13.5px;
+  }
+  a { color: var(--tool-accent-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--tool-accent); }
+
+  .callout {
+    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
+    border-left: 4px solid var(--inteli-purple-mid); background: var(--inteli-card);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .callout-title { font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .callout.tip { border-left-color: #0EA86A; }
+  .callout.tip .callout-title { color: #0EA86A; }
+  .callout.warning { border-left-color: #E08D00; background: #FFF8E5; }
+  .callout.warning .callout-title { color: #B86E00; }
+  .callout.danger { border-left-color: var(--inteli-red); background: #FFF0F0; }
+  .callout.danger .callout-title { color: var(--inteli-red); }
+  .callout.info { border-left-color: var(--inteli-purple-mid); }
+  .callout.info .callout-title { color: var(--inteli-purple-mid); }
+
+  .use-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .use-card {
+    background: var(--inteli-card); padding: 20px; border-radius: 10px;
+    border-top: 4px solid; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .use-card.do { border-top-color: #0EA86A; }
+  .use-card.dont { border-top-color: var(--inteli-red); }
+  .use-card h4 { margin-top: 0; font-size: 13px; }
+  .use-card.do h4 { color: #0EA86A; }
+  .use-card.dont h4 { color: var(--inteli-red); }
+  .use-card ul { margin: 8px 0 0 18px; }
+  .use-card li { font-size: 14.5px; }
+
+  pre {
+    background: #0F1729; color: #C5E0FF; padding: 18px 22px;
+    border-radius: 8px; overflow-x: auto; font-size: 13.5px; line-height: 1.55;
+    font-family: "SF Mono", "Monaco", "Consolas", monospace;
+    margin: 14px 0 18px; border-left: 4px solid var(--tool-accent);
+  }
+  pre.code-c::before {
+    content: "ARDUINO / C++"; display: block; font-size: 10px; font-weight: 800;
+    letter-spacing: 2px; color: var(--tool-accent-2); margin-bottom: 10px;
+  }
+  pre.code-json::before {
+    content: "diagram.json"; display: block; font-size: 10px; font-weight: 800;
+    letter-spacing: 2px; color: var(--tool-accent-2); margin-bottom: 10px;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+  .steps { counter-reset: step; list-style: none; margin: 18px 0; padding: 0; }
+  .steps > li {
+    counter-increment: step; position: relative; padding: 16px 16px 16px 60px;
+    background: var(--inteli-card); border-radius: 8px; margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 18px; top: 14px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--inteli-purple-mid); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .steps > li strong:first-child { display: block; margin-bottom: 4px; color: var(--inteli-purple-dark); }
+
+  .ts-item {
+    background: var(--inteli-card); border-radius: 8px; padding: 18px 22px;
+    margin-bottom: 12px; border-left: 4px solid var(--inteli-red);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .ts-item .problem {
+    font-weight: 700; color: var(--inteli-red); font-size: 15px;
+    margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;
+  }
+  .ts-item .problem::before { content: "⚠"; flex-shrink: 0; }
+  .ts-item .solution { font-size: 14.5px; color: var(--inteli-text); }
+  .ts-item .solution strong { display: block; margin-bottom: 4px; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--inteli-purple-mid); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  th { background: var(--inteli-purple-dark); color: white; text-align: left; padding: 12px 16px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  td { padding: 12px 16px; border-top: 1px solid var(--inteli-border); font-size: 14.5px; }
+  tbody tr:hover { background: var(--inteli-purple-pale); }
+
+  .quicknav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+  .quicknav a {
+    background: var(--inteli-card); padding: 16px 18px; border-radius: 8px;
+    text-decoration: none; color: var(--inteli-text);
+    border: 1px solid var(--inteli-border);
+    transition: all 0.15s; display: block;
+  }
+  .quicknav a:hover { border-color: var(--tool-accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .quicknav a strong { display: block; color: var(--inteli-purple-dark); margin-bottom: 4px; }
+  .quicknav a span { font-size: 13px; color: var(--inteli-text-mid); }
+
+  .doc-footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--inteli-border); font-size: 13px; color: var(--inteli-text-light); }
+  .doc-footer .logo-mini { font-weight: 800; color: var(--inteli-purple-dark); letter-spacing: 1.5px; }
+  .doc-footer .logo-mini::after { content: "•"; color: var(--inteli-red); margin-left: 4px; }
+
+  /* PIN DIAGRAM */
+  .pin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .pin-card {
+    background: var(--inteli-card); padding: 16px; border-radius: 8px;
+    border-left: 4px solid var(--tool-accent); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .pin-card h4 { margin-top: 0; color: var(--tool-accent); }
+  .pin-card code { display: inline-block; margin: 2px 0; }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; max-height: 360px; }
+    .content { padding: 32px 24px 64px; }
+    .doc-header h1 { font-size: 32px; }
+    .use-grid { grid-template-columns: 1fr; }
+    .quicknav { grid-template-columns: 1fr; }
+    .pin-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .sidebar { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    .content { padding: 0; max-width: none; }
+    .callout, .ts-item, pre { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">INTELI HACKATHON</div>
+      <div class="subtitle">Material de Referência · Dia 2</div>
+    </div>
+
+    <div class="sidebar-tool">
+      <div class="tool-name">Wokwi</div>
+      <div class="tool-tag">Simulador de circuitos · IoT</div>
+    </div>
+
+    <div class="toc-label">Sumário</div>
+    <ul class="toc">
+      <li><a href="#visao-geral">1. Visão geral</a></li>
+      <li><a href="#quando-usar">2. Quando usar (e quando não)</a></li>
+      <li><a href="#wokwi-vs-tinkercad">3. Wokwi ou Tinkercad?</a></li>
+      <li><a href="#antes-comecar">4. Antes de começar</a></li>
+      <li><a href="#interface">5. Conhecendo a interface</a></li>
+      <li><a href="#primeiro-projeto">6. Seu primeiro circuito</a></li>
+      <li><a href="#esp32">7. ESP32 e Arduino: como escolher</a></li>
+      <li><a href="#componentes">8. Componentes essenciais</a></li>
+      <li><a href="#serial">9. Serial monitor e debug</a></li>
+      <li><a href="#wifi">10. WiFi, IoT e simulação avançada</a></li>
+      <li><a href="#cenarios">11. Cenários comuns no hackathon</a></li>
+      <li><a href="#integrar">12. Integrando com Lovable</a></li>
+      <li><a href="#troubleshooting">13. Resolvendo problemas</a></li>
+      <li><a href="#recursos">14. Para ir além</a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+
+    <header class="doc-header">
+      <div class="breadcrumb">Cardápio de Ferramentas · Simulação de Circuitos</div>
+      <h1>Wokwi</h1>
+      <p class="lead">Simule um circuito eletrônico inteiro no navegador: microcontrolador, sensores, LEDs, motores e até WiFi. Escreva o código em C/Arduino e veja o circuito funcionar em tempo real, sem precisar de hardware físico.</p>
+    </header>
+
+    <div class="quicknav">
+      <a href="#wokwi-vs-tinkercad"><strong>🤔 Wokwi ou Tinkercad?</strong><span>Qual escolher para seu projeto</span></a>
+      <a href="#primeiro-projeto"><strong>⚡ Primeiro circuito</strong><span>LED piscando em 5 minutos</span></a>
+      <a href="#cenarios"><strong>📋 Cenários do hackathon</strong><span>Padrões prontos para usar</span></a>
+      <a href="#troubleshooting"><strong>🩹 Algo travou?</strong><span>Pula para os problemas comuns</span></a>
+    </div>
+
+    <!-- ============ 1. VISÃO GERAL ============ -->
+    <section id="visao-geral">
+      <h2>1. Visão geral</h2>
+      <p>Wokwi é um <strong>simulador de microcontroladores e circuitos</strong> que roda totalmente no navegador. Você monta o circuito visualmente, escreve o código em C/C++ no estilo Arduino e o simulador executa de verdade — LEDs acendem, sensores respondem, motores giram, telas mostram texto.</p>
+
+      <p>Aceita várias plataformas: <strong>Arduino UNO, Arduino Mega, ESP32, ESP32-S2/S3, Raspberry Pi Pico</strong>, entre outras. Para projetos IoT (com WiFi), o ESP32 é a escolha mais comum.</p>
+
+      <div class="callout info">
+        <div class="callout-title">No contexto do hackathon</div>
+        Wokwi é a opção quando o coração do produto envolve <strong>hardware</strong>: um sensor que dispara um alerta, um botão que aciona um motor, um sistema de monitoramento de algo físico. Mesmo sem componentes reais, você consegue mostrar a lógica funcionando ao vivo no Demo Day — <strong>e o simulador é convincente</strong>.
+      </div>
+
+      <h3>O que dá para fazer</h3>
+      <ul>
+        <li>LED piscando, RGB, fita NeoPixel</li>
+        <li>Botões e sensores (temperatura, umidade, distância, movimento, luz)</li>
+        <li>Telas (LCD 16x2, OLED, displays de 7 segmentos)</li>
+        <li>Motores (servo, DC, passo)</li>
+        <li>Buzzers e alto-falantes</li>
+        <li>Comunicação via WiFi (no ESP32)</li>
+        <li>Comunicação via I2C, SPI, UART</li>
+      </ul>
+
+      <h3>O que NÃO dá para fazer</h3>
+      <ul>
+        <li>Câmeras reais (apesar de existir simulação básica)</li>
+        <li>Componentes muito específicos ou raros que não estão na biblioteca</li>
+        <li>Substituir 100% de teste de hardware crítico (latência, ruído elétrico, etc.)</li>
+      </ul>
+    </section>
+
+    <!-- ============ 2. QUANDO USAR ============ -->
+    <section id="quando-usar">
+      <h2>2. Quando usar (e quando não)</h2>
+
+      <div class="use-grid">
+        <div class="use-card do">
+          <h4>✓ Use Wokwi quando…</h4>
+          <ul>
+            <li>O produto tem <strong>componente físico</strong> (sensor, atuador, dispositivo)</li>
+            <li>É um projeto <strong>IoT</strong> (algo que conecta na internet)</li>
+            <li>Faz sentido mostrar um circuito reagindo ao mundo</li>
+            <li>O squad tem alguém com noção mínima de Arduino/C</li>
+            <li>Você quer treinar lógica de hardware antes de comprar peças reais</li>
+          </ul>
+        </div>
+        <div class="use-card dont">
+          <h4>✗ Não use Wokwi se…</h4>
+          <ul>
+            <li>O produto é só software/web → use Lovable</li>
+            <li>Precisa de IA reconhecendo imagens/áudio → Teachable Machine</li>
+            <li>Ninguém no squad sabe sequer o básico de programação em C → considere Tinkercad com bloquinhos</li>
+            <li>Você precisa de componente que o Wokwi não simula (raríssimo, mas possível)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Realismo é um trade-off</div>
+        Wokwi <strong>parece um circuito real</strong> mas é simulação. No Demo Day, deixe claro que o sistema rodaria em hardware físico em uma versão real. Banca aprecia honestidade — apresentar simulação como produto físico é furada.
+      </div>
+    </section>
+
+    <!-- ============ 3. WOKWI VS TINKERCAD ============ -->
+    <section id="wokwi-vs-tinkercad">
+      <h2>3. Wokwi ou Tinkercad?</h2>
+      <p>As duas ferramentas simulam circuitos. Escolha de acordo com o perfil do seu squad e do seu projeto.</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspecto</th><th>Wokwi</th><th>Tinkercad</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Microcontroladores</strong></td>
+            <td>Arduino, ESP32, Pi Pico, STM32 e mais</td>
+            <td>Praticamente só Arduino UNO</td>
+          </tr>
+          <tr>
+            <td><strong>WiFi e IoT</strong></td>
+            <td>Sim (ESP32 com simulação completa)</td>
+            <td>Não simula WiFi</td>
+          </tr>
+          <tr>
+            <td><strong>Linguagem</strong></td>
+            <td>C/C++ (Arduino), MicroPython</td>
+            <td>C/C++ <strong>ou blocos visuais</strong> (estilo Scratch)</td>
+          </tr>
+          <tr>
+            <td><strong>Curva de aprendizado</strong></td>
+            <td>Mais íngreme — assume noção de código</td>
+            <td>Mais suave — blocos ajudam quem nunca programou</td>
+          </tr>
+          <tr>
+            <td><strong>Interface</strong></td>
+            <td>Mais "engenharia" — diagram.json + code</td>
+            <td>Mais "didática" — drag-and-drop visual</td>
+          </tr>
+          <tr>
+            <td><strong>Componentes</strong></td>
+            <td>Maior variedade, especialmente sensores</td>
+            <td>Menor variedade, mas suficiente para o básico</td>
+          </tr>
+          <tr>
+            <td><strong>Compartilhamento</strong></td>
+            <td>Link público fácil, embed em outros sites</td>
+            <td>Link público, parte de uma conta Autodesk</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Regra rápida</h3>
+      <ul>
+        <li>Squad com alguém que <strong>já programou em Arduino antes</strong> + projeto envolve <strong>WiFi / IoT</strong> → <strong>Wokwi</strong>.</li>
+        <li>Squad <strong>iniciante</strong> + projeto é um <strong>circuito simples</strong> (LED, sensor, botão) → <strong>Tinkercad</strong>.</li>
+        <li>Em dúvida e os dois servem? Veja o documento da outra ferramenta também antes de decidir.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 4. ANTES DE COMEÇAR ============ -->
+    <section id="antes-comecar">
+      <h2>4. Antes de começar</h2>
+
+      <h3>Acesso</h3>
+      <p>Acesse <a href="https://wokwi.com" target="_blank">wokwi.com</a>. Pode usar sem conta para projetos rápidos, mas <strong>recomendamos criar conta</strong> (com Google ou GitHub) para salvar projetos e poder compartilhar links.</p>
+
+      <h3>O que ter em mente</h3>
+      <ul>
+        <li><strong>Saber o mínimo de C/C++ ajuda muito.</strong> Funções <code>setup()</code> e <code>loop()</code>, variáveis, if/else, for, while.</li>
+        <li><strong>Você não precisa instalar nada.</strong> Tudo roda no navegador.</li>
+        <li><strong>O simulador é fiel à física.</strong> Se você esquecer um resistor em série com o LED, o LED queima virtualmente (mensagem de erro).</li>
+      </ul>
+
+      <h3>Bibliotecas</h3>
+      <p>O Wokwi suporta a maioria das bibliotecas Arduino populares, e elas vêm <strong>automaticamente</strong> quando você inclui no código. Não precisa instalar manualmente. Algumas comuns: <code>Servo.h</code>, <code>LiquidCrystal.h</code>, <code>Adafruit_Sensor.h</code>, <code>WiFi.h</code> (ESP32), <code>PubSubClient.h</code> (MQTT).</p>
+    </section>
+
+    <!-- ============ 5. INTERFACE ============ -->
+    <section id="interface">
+      <h2>5. Conhecendo a interface</h2>
+      <p>Quando você abre um projeto, a tela divide em três áreas:</p>
+
+      <h3>Esquerda — Editor de código</h3>
+      <p>É um editor estilo VSCode com syntax highlighting para C/C++. Você escreve o programa que vai rodar no microcontrolador. Botão "Play" verde no topo inicia a simulação; botão de stop quadrado pausa.</p>
+
+      <h3>Centro/direita — Diagrama (circuito)</h3>
+      <p>Visualização do circuito. Você adiciona componentes pelo botão <strong>+</strong> e conecta com fios clicando nos pinos. Pode arrastar componentes pra reorganizar.</p>
+
+      <h3>Embaixo — Serial Monitor</h3>
+      <p>Aqui aparecem mensagens que o código manda via <code>Serial.print()</code>. É a principal forma de ver o que está acontecendo enquanto a simulação roda. Você também pode digitar de volta para o microcontrolador.</p>
+
+      <h3>Aba "diagram.json"</h3>
+      <p>O circuito tem uma representação em JSON. Para circuitos simples, você nem precisa editar — só usa o modo visual. Para circuitos complexos, editar o JSON dá mais controle.</p>
+
+      <h3>Atalhos importantes</h3>
+      <ul>
+        <li><strong>F1</strong> — paleta de comandos</li>
+        <li><strong>Ctrl+Shift+P</strong> — adicionar componente rapidamente</li>
+        <li><strong>F5</strong> — iniciar/reiniciar simulação</li>
+        <li><strong>Ctrl+S</strong> — salvar (se logado)</li>
+      </ul>
+    </section>
+
+    <!-- ============ 6. PRIMEIRO PROJETO ============ -->
+    <section id="primeiro-projeto">
+      <h2>6. Seu primeiro circuito</h2>
+      <p>Vamos fazer o "hello world" do hardware: um LED piscando, controlado por um Arduino. Em ~5 minutos.</p>
+
+      <ol class="steps">
+        <li><strong>Crie um projeto</strong> Vá em <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank">wokwi.com/projects/new/arduino-uno</a> ou clique em "Start a New Project" → Arduino Uno.</li>
+        <li><strong>Adicione o LED e o resistor</strong> No painel do diagrama, clique em + e adicione um <strong>LED</strong> e um <strong>resistor de 220 ohms</strong>. Posicione perto do Arduino.</li>
+        <li><strong>Conecte os fios</strong> Clique no pino positivo (<strong>anodo, perninha mais comprida</strong>) do LED → arraste até o pino digital 13 do Arduino. Clique no pino negativo (<strong>catodo</strong>) do LED → arraste até uma ponta do resistor. Outra ponta do resistor → GND do Arduino.</li>
+        <li><strong>Cole o código</strong> Substitua o que está no editor pelo código abaixo.</li>
+        <li><strong>Aperte Play</strong> O LED deve começar a piscar a cada 500ms. 🎉</li>
+      </ol>
+
+      <pre class="code-c"><code>// Pisca um LED no pino digital 13
+
+const int LED_PIN = 13;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Sistema iniciado");
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH);   // liga LED
+  Serial.println("LED ligado");
+  delay(500);                    // espera 500ms
+
+  digitalWrite(LED_PIN, LOW);    // desliga LED
+  Serial.println("LED desligado");
+  delay(500);
+}</code></pre>
+
+      <div class="callout tip">
+        <div class="callout-title">Entendendo o que aconteceu</div>
+        <strong><code>setup()</code></strong> roda uma vez quando o Arduino liga. <strong><code>loop()</code></strong> roda em loop infinito. <strong><code>pinMode</code></strong> diz que aquele pino é saída (vai mandar tensão). <strong><code>digitalWrite</code></strong> liga (HIGH = 5V) ou desliga (LOW = 0V) o pino. <strong><code>delay(ms)</code></strong> congela tudo por X milissegundos. Esse é o esqueleto de qualquer projeto Arduino.
+      </div>
+
+      <h3>Salvando e compartilhando</h3>
+      <p>Logado, basta apertar Ctrl+S. Cada projeto ganha uma URL pública (você ativa em "Project Settings" → "Public"). Essa URL é o que você vai mostrar no Demo Day.</p>
+    </section>
+
+    <!-- ============ 7. ESP32 E ARDUINO ============ -->
+    <section id="esp32">
+      <h2>7. ESP32 e Arduino: como escolher</h2>
+      <p>Se seu projeto envolve só lógica simples e poucos sensores, Arduino UNO basta. Se envolve <strong>WiFi, internet, mais memória ou pinos</strong>, vá de ESP32.</p>
+
+      <table>
+        <thead><tr><th>Critério</th><th>Arduino UNO</th><th>ESP32</th></tr></thead>
+        <tbody>
+          <tr><td>WiFi e Bluetooth</td><td>Não tem</td><td>Sim, nativo</td></tr>
+          <tr><td>Pinos digitais</td><td>14</td><td>~30 (varia por modelo)</td></tr>
+          <tr><td>Memória</td><td>32 KB flash, 2 KB RAM</td><td>4 MB flash, 520 KB RAM</td></tr>
+          <tr><td>Velocidade</td><td>16 MHz</td><td>240 MHz (dual-core)</td></tr>
+          <tr><td>Tensão lógica</td><td>5V</td><td>3.3V</td></tr>
+          <tr><td>Indicado para</td><td>Projetos didáticos, circuitos simples</td><td>Projetos IoT, com internet, mais complexos</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <div class="callout-title">Atenção à tensão</div>
+        Componentes que pedem 5V podem não funcionar bem com o ESP32 (3.3V). Quase sempre dá pra resolver com componentes 3.3V-compatíveis ou um conversor de nível, mas no simulador isso não te queima nada — só não funciona como esperado. Verifique a tensão do componente sempre.
+      </div>
+
+      <h3>Pinos do Arduino UNO (resumo)</h3>
+      <div class="pin-grid">
+        <div class="pin-card">
+          <h4>Digitais</h4>
+          <p><code>0-13</code>: entrada/saída digital. <code>0</code> e <code>1</code> são RX/TX (evite usar com Serial). Pinos com <code>~</code> (3, 5, 6, 9, 10, 11) suportam PWM (saída analógica simulada).</p>
+        </div>
+        <div class="pin-card">
+          <h4>Analógicos</h4>
+          <p><code>A0-A5</code>: leitura de tensão (0 a 5V → valor de 0 a 1023). Usados para sensores de temperatura, luz, potenciômetros.</p>
+        </div>
+        <div class="pin-card">
+          <h4>Alimentação</h4>
+          <p><code>5V</code>: saída de 5V para alimentar componentes. <code>3.3V</code>: saída de 3.3V. <code>GND</code>: terra (3 pinos).</p>
+        </div>
+        <div class="pin-card">
+          <h4>I2C / SPI</h4>
+          <p>I2C: <code>A4</code> (SDA) e <code>A5</code> (SCL). SPI: <code>10</code> (SS), <code>11</code> (MOSI), <code>12</code> (MISO), <code>13</code> (SCK).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. COMPONENTES ============ -->
+    <section id="componentes">
+      <h2>8. Componentes essenciais</h2>
+      <p>Os componentes que aparecem em 90% dos projetos de hackathon. Para cada um, exemplo de uso.</p>
+
+      <h3>LED comum</h3>
+      <p>Sempre em série com um resistor (220Ω é seguro para 5V). No diagrama, o LED tem polaridade — anodo (perninha comprida) ao positivo.</p>
+
+      <h3>Botão (push button)</h3>
+      <p>Liga um pino digital ao GND quando pressionado. Usar com <code>pinMode(pino, INPUT_PULLUP)</code> simplifica (resistor interno do Arduino faz o trabalho).</p>
+      <pre class="code-c"><code>const int BTN = 2;
+
+void setup() {
+  pinMode(BTN, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (digitalRead(BTN) == LOW) {  // LOW = pressionado (com pullup)
+    Serial.println("Botão pressionado!");
+    delay(200); // debounce simples
+  }
+}</code></pre>
+
+      <h3>DHT22 — temperatura e umidade</h3>
+      <p>Sensor digital que retorna temperatura (em °C) e umidade relativa. Conexões: VCC, GND, DATA. Use a biblioteca <code>DHT.h</code>.</p>
+      <pre class="code-c"><code>#include "DHT.h"
+#define DHT_PIN 4
+DHT dht(DHT_PIN, DHT22);
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float umid = dht.readHumidity();
+  Serial.print("Temp: "); Serial.print(temp);
+  Serial.print(" °C | Umid: "); Serial.print(umid); Serial.println(" %");
+  delay(2000);
+}</code></pre>
+
+      <h3>Sensor de distância HC-SR04 (ultrassônico)</h3>
+      <p>Mede distância até um obstáculo (2cm a 4m). Usa pulso ultrassônico. Útil para "alarme de proximidade" ou "detector de presença".</p>
+
+      <h3>PIR — sensor de movimento</h3>
+      <p>Detecta presença humana (movimento de calor). Saída digital simples: HIGH quando detecta. Útil para alarmes, automação de luz.</p>
+
+      <h3>LDR — sensor de luz</h3>
+      <p>Resistor que muda com a luminosidade. Conecta em pino analógico (A0). Útil para acionar coisas no escuro/claro.</p>
+
+      <h3>Servo motor</h3>
+      <p>Motor que vai a uma posição angular específica (0° a 180°). Útil para travas, braços robóticos, leitores físicos.</p>
+      <pre class="code-c"><code>#include &lt;Servo.h&gt;
+Servo meuServo;
+
+void setup() {
+  meuServo.attach(9);  // pino 9
+}
+
+void loop() {
+  meuServo.write(0);    // 0 graus
+  delay(1000);
+  meuServo.write(90);   // 90 graus
+  delay(1000);
+  meuServo.write(180);  // 180 graus
+  delay(1000);
+}</code></pre>
+
+      <h3>LCD 16x2</h3>
+      <p>Display de texto, 2 linhas de 16 caracteres. Conexão simples via I2C (versão "I2C LCD") ou paralela (mais fios, mas mais clássica).</p>
+
+      <h3>Display OLED</h3>
+      <p>Tela pequena (128x64 pixels) que mostra texto e gráficos via I2C. Muito mais bonita que LCD para apresentar.</p>
+
+      <h3>Buzzer</h3>
+      <p>Pequeno alto-falante. Usado para alarmes, notificações sonoras. <code>tone(pino, frequencia)</code> liga e <code>noTone(pino)</code> desliga.</p>
+
+      <h3>NeoPixel (fita LED RGB)</h3>
+      <p>Vários LEDs RGB endereçáveis individualmente. Visualmente impressionante. Usa biblioteca <code>Adafruit_NeoPixel.h</code>.</p>
+    </section>
+
+    <!-- ============ 9. SERIAL / DEBUG ============ -->
+    <section id="serial">
+      <h2>9. Serial monitor e debug</h2>
+      <p>Quando algo não funciona, o serial monitor é seu melhor amigo. Use <code>Serial.print()</code> e <code>Serial.println()</code> para investigar o que está acontecendo.</p>
+
+      <h3>Padrão de uso</h3>
+      <ol>
+        <li>Adicione <code>Serial.begin(9600);</code> no <code>setup()</code>.</li>
+        <li>Em qualquer ponto do <code>loop()</code> ou de outras funções, use <code>Serial.print()</code> ou <code>Serial.println()</code> para imprimir.</li>
+        <li>Inicie a simulação. As mensagens aparecem na aba "Serial Monitor" embaixo.</li>
+      </ol>
+
+      <h3>Boas práticas de debug</h3>
+      <ul>
+        <li><strong>Imprima valores, não só "cheguei aqui"</strong>. <code>Serial.println(valorSensor);</code> diz mais que <code>Serial.println("estado A");</code>.</li>
+        <li><strong>Use prefixos para identificar a origem</strong>: <code>Serial.println("[SENSOR] valor: " + String(valor));</code>.</li>
+        <li><strong>Cuidado com delay() longo</strong> antes de imprimir — você pode achar que travou quando só está esperando.</li>
+        <li><strong>Não imprima dentro de loops apertados</strong> (sem delay). Vai imprimir milhares de linhas por segundo.</li>
+      </ul>
+
+      <div class="callout tip">
+        <div class="callout-title">Dica de demo</div>
+        Para o Demo Day, deixar o Serial Monitor visível na tela mostrando logs em tempo real <strong>aumenta muito o impacto</strong> da apresentação. A banca vê o sistema funcionando, não só a interface.
+      </div>
+    </section>
+
+    <!-- ============ 10. WIFI / IOT ============ -->
+    <section id="wifi">
+      <h2>10. WiFi, IoT e simulação avançada</h2>
+      <p>Quando seu produto envolve <strong>internet das coisas</strong>, o Wokwi simula isso de verdade — incluindo conectar a WiFi virtual, mandar HTTP, publicar em MQTT.</p>
+
+      <h3>Conectando ao WiFi (ESP32)</h3>
+      <p>O Wokwi tem uma <strong>rede WiFi simulada</strong> chamada "Wokwi-GUEST". Use ela para testar.</p>
+
+      <pre class="code-c"><code>#include &lt;WiFi.h&gt;
+
+const char* ssid     = "Wokwi-GUEST";
+const char* password = "";
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  Serial.print("Conectando ao WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.println("WiFi conectado!");
+  Serial.print("IP: ");
+  Serial.println(WiFi.localIP());
+}
+
+void loop() { }</code></pre>
+
+      <h3>Enviando dados para a internet (HTTP)</h3>
+      <p>Você pode mandar dados de sensores para qualquer API. Exemplo simples enviando para <a href="https://httpbin.org" target="_blank">httpbin.org</a> (uma API que ecoa o que você manda):</p>
+
+      <pre class="code-c"><code>#include &lt;WiFi.h&gt;
+#include &lt;HTTPClient.h&gt;
+
+void enviarTemperatura(float temp) {
+  if (WiFi.status() == WL_CONNECTED) {
+    HTTPClient http;
+    http.begin("https://httpbin.org/post");
+    http.addHeader("Content-Type", "application/json");
+
+    String payload = "{\"temperatura\":" + String(temp) + "}";
+    int code = http.POST(payload);
+
+    Serial.print("HTTP code: ");
+    Serial.println(code);
+
+    http.end();
+  }
+}</code></pre>
+
+      <h3>MQTT (protocolo de IoT)</h3>
+      <p>MQTT é um protocolo leve para dispositivos IoT trocarem mensagens via "tópicos". Wokwi suporta direto. Use a biblioteca <code>PubSubClient.h</code> e um broker público como <code>broker.hivemq.com</code> para testar.</p>
+
+      <div class="callout warning">
+        <div class="callout-title">Limitação da rede simulada</div>
+        Wokwi-GUEST é uma rede de simulação que <strong>tem acesso restrito à internet</strong>. APIs públicas funcionam, mas a latência é simulada e pode haver delays maiores que o real. Para Demo Day, faça uma demo curta com payloads simples.
+      </div>
+    </section>
+
+    <!-- ============ 11. CENÁRIOS ============ -->
+    <section id="cenarios">
+      <h2>11. Cenários comuns no hackathon</h2>
+
+      <h3>Cenário A — Estação meteorológica caseira</h3>
+      <p>Lê temperatura e umidade, mostra no display, manda para um servidor.</p>
+      <ul>
+        <li><strong>Componentes:</strong> ESP32, DHT22, OLED</li>
+        <li><strong>Saída:</strong> dados em tempo real, gráfico web (combinado com Lovable)</li>
+        <li><strong>Diferencial:</strong> alerta quando umidade fora de faixa ideal (ex: para um quarto de bebê)</li>
+      </ul>
+
+      <h3>Cenário B — Alarme de presença/postura</h3>
+      <p>Detecta presença e dispara alerta visual/sonoro.</p>
+      <ul>
+        <li><strong>Componentes:</strong> Arduino UNO, sensor PIR, buzzer, LED</li>
+        <li><strong>Lógica:</strong> PIR detecta movimento → buzzer toca + LED pisca</li>
+        <li><strong>Variações:</strong> sensor ultrassônico para "muito perto da tela", LDR para "ambiente escuro"</li>
+      </ul>
+
+      <h3>Cenário C — Lixeira inteligente</h3>
+      <p>Detecta resíduo se aproximando e abre tampa automaticamente.</p>
+      <ul>
+        <li><strong>Componentes:</strong> Arduino UNO, sensor ultrassônico, servo motor</li>
+        <li><strong>Lógica:</strong> distância &lt; 20cm → servo abre 90° → espera 3s → fecha</li>
+        <li><strong>Plus:</strong> LED verde quando a lixeira "aceita" (não está cheia)</li>
+      </ul>
+
+      <h3>Cenário D — Monitor de plantas</h3>
+      <p>Sensor de umidade do solo dispara alerta quando precisa regar.</p>
+      <ul>
+        <li><strong>Componentes:</strong> ESP32, sensor de umidade do solo, OLED, alerta via WiFi</li>
+        <li><strong>Lógica:</strong> umidade &lt; X% → mostra "REGAR" no display + manda notificação</li>
+        <li><strong>Plus:</strong> histórico de leituras enviado para Lovable que mostra gráfico</li>
+      </ul>
+
+      <h3>Cenário E — Brinquedo educativo / jogo físico</h3>
+      <p>Botões, LEDs e som para um jogo (estilo Genius/Simon Says).</p>
+      <ul>
+        <li><strong>Componentes:</strong> Arduino UNO, 4 botões, 4 LEDs coloridos, buzzer</li>
+        <li><strong>Lógica:</strong> sequência aleatória de cores → jogador repete → ganha ou perde</li>
+        <li><strong>Plus:</strong> recorde salvo em EEPROM (memória persistente do Arduino)</li>
+      </ul>
+
+      <h3>Cenário F — Fechadura inteligente / cofre</h3>
+      <p>Combinação de senha via botões/teclado abre uma trava (servo).</p>
+      <ul>
+        <li><strong>Componentes:</strong> Arduino UNO, keypad 4x4, servo motor, LED, buzzer</li>
+        <li><strong>Lógica:</strong> entrada de 4 dígitos → confere com senha → abre por 3s ou alerta erro</li>
+        <li><strong>Plus:</strong> bloqueio após 3 tentativas erradas</li>
+      </ul>
+    </section>
+
+    <!-- ============ 12. INTEGRAR LOVABLE ============ -->
+    <section id="integrar">
+      <h2>12. Integrando com Lovable</h2>
+      <p>Para um produto com <strong>hardware + interface web</strong>, dá para combinar Wokwi e Lovable. Caminho avançado, mas espetacular se feito bem.</p>
+
+      <h3>Arquitetura típica</h3>
+      <ol>
+        <li>O ESP32 (no Wokwi) lê sensores e <strong>publica dados</strong> via HTTP ou MQTT.</li>
+        <li>Um <strong>endpoint público</strong> recebe os dados (você pode usar httpbin para teste, ou um broker MQTT público).</li>
+        <li>O app no Lovable <strong>consulta</strong> esse endpoint periodicamente e mostra os dados.</li>
+      </ol>
+
+      <h3>Caminho mais simples: usar o broker HiveMQ + WebSocket</h3>
+      <p>HiveMQ tem um broker público gratuito que aceita conexões via WebSocket no navegador. Isso permite que o Lovable receba mensagens MQTT direto, sem servidor próprio.</p>
+
+      <pre class="code-c"><code>// No Wokwi (ESP32)
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+
+const char* mqtt_server = "broker.hivemq.com";
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+void publicar(float valor) {
+  if (!client.connected()) {
+    client.setServer(mqtt_server, 1883);
+    client.connect("esp32-hackathon-squadX");
+  }
+  String msg = String(valor);
+  client.publish("inteli/hackathon/squadX/temperatura", msg.c_str());
+}</code></pre>
+
+      <p>No Lovable, peça:</p>
+
+      <pre class="code-json"><code>Adiciona uma tela "Dashboard ao vivo" que se conecta via
+MQTT WebSocket no broker broker.hivemq.com (porta 8884,
+caminho /mqtt) e escuta o tópico
+"inteli/hackathon/squadX/temperatura".
+
+Mostra o último valor recebido em destaque, e um gráfico
+de linha com os últimos 30 valores.</code></pre>
+
+      <div class="callout warning">
+        <div class="callout-title">Atenção a tópicos únicos</div>
+        Brokers públicos são compartilhados — qualquer um no mundo pode estar usando o mesmo tópico. <strong>Use um nome único e específico</strong> (ex: <code>inteli/hackathon-2026/squadX/...</code>) para evitar conflitos.
+      </div>
+    </section>
+
+    <!-- ============ 13. TROUBLESHOOTING ============ -->
+    <section id="troubleshooting">
+      <h2>13. Resolvendo problemas</h2>
+
+      <div class="ts-item">
+        <div class="problem">A simulação não inicia / botão Play está cinza</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          O código tem erro de compilação. Olhe o painel de erros (geralmente abre embaixo) e corrija a linha apontada. Erros comuns: faltou ponto-e-vírgula, variável não declarada, biblioteca não incluída.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">"sketch_xyz.ino: undefined reference to..."</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Você está usando uma função ou variável que não existe ou não foi importada. Confira o nome (case-sensitive!), e se vem de uma biblioteca, garanta que tem <code>#include "Lib.h"</code> no topo do arquivo.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">O LED não acende mesmo com o código certo</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          (1) Polaridade invertida — anodo (perninha longa) deve ir ao positivo. (2) Falta resistor — o LED queima virtualmente sem ele. (3) Pino errado no código vs no diagrama. (4) <code>pinMode</code> esquecido no setup.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">Serial Monitor mostra "lixo" / caracteres estranhos</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          A taxa de baud do código não bate com a do Serial Monitor. Confira: o número em <code>Serial.begin(X);</code> precisa ser igual ao escolhido no canto direito do Serial Monitor. Para ESP32, padrão é 115200.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">O sensor sempre lê o mesmo valor (zero ou máximo)</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          (1) Pino de leitura errado no código. (2) Sensor não conectado ao GND ou VCC. (3) Para sensores analógicos, usar <code>analogRead()</code> em pinos digitais não funciona. (4) No Wokwi, alguns sensores têm um "controle" para você simular a leitura — clique no sensor e mude o valor.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">No ESP32, WiFi não conecta</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Use exatamente <code>"Wokwi-GUEST"</code> como SSID e <strong>senha vazia</strong>. Se mudar para outra rede, não funciona — o Wokwi só aceita essa rede simulada.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">Servo motor "treme" mas não vai à posição certa</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Está alimentando o servo só com o microcontrolador, e ele precisa de mais corrente. No diagrama, conecte o V+ do servo ao 5V do Arduino (não a um pino digital). Se ainda treme, é correto — servos pequenos têm tremor leve por design.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">A simulação fica lenta / trava</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Loops sem <code>delay()</code> nenhum saturam a simulação. Adicione <code>delay(1)</code> ou maior em loops. Se mesmo assim travar, tente fechar outras abas pesadas do navegador.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">"Out of memory" no compilador</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          O Arduino UNO tem só 2KB de RAM. Se você está usando muitas Strings ou matrizes grandes, é fácil estourar. Use <code>F("texto")</code> em vez de <code>"texto"</code> em <code>Serial.print</code> e considere migrar para ESP32 se o projeto for grande.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">Quero compartilhar mas o link mostra "Project not found"</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Em "Project Settings" (engrenagem no canto), marque "Share publicly". Aí o link funciona para qualquer um. Salve antes de tentar compartilhar.
+        </div>
+      </div>
+
+      <div class="ts-item">
+        <div class="problem">No Demo Day a simulação não pode rodar offline</div>
+        <div class="solution">
+          <strong>Solução:</strong>
+          Realmente não pode — Wokwi precisa de internet. Antes do Demo Day: (1) confirme com o professor que vai ter WiFi estável. (2) Como plano B, grave um <strong>vídeo de 20-30 segundos</strong> da simulação rodando como backup, mas só use se realmente não tiver internet (banca dá menos peso para vídeo gravado).
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14. RECURSOS ============ -->
+    <section id="recursos">
+      <h2>14. Para ir além</h2>
+
+      <h3>Documentação oficial</h3>
+      <ul>
+        <li><a href="https://docs.wokwi.com" target="_blank">docs.wokwi.com</a> — documentação completa com exemplos por componente</li>
+        <li><a href="https://wokwi.com/projects/templates" target="_blank">wokwi.com/projects/templates</a> — templates oficiais</li>
+        <li><a href="https://wokwi.com/projects" target="_blank">wokwi.com/projects</a> — galeria de projetos da comunidade (ótimo para inspiração)</li>
+      </ul>
+
+      <h3>Conceitos para estudar depois</h3>
+      <ul>
+        <li><strong>Programação Arduino básica</strong> — funções, variáveis, controle de fluxo, ponteiros</li>
+        <li><strong>Comunicação I2C, SPI, UART</strong> — como microcontroladores conversam com sensores e telas</li>
+        <li><strong>Interrupções</strong> — em vez de polling no loop, reagir a eventos imediatamente</li>
+        <li><strong>FreeRTOS</strong> — multitarefa em microcontrolador (importante para projetos complexos no ESP32)</li>
+      </ul>
+
+      <h3>Migrando para hardware real</h3>
+      <p>Tudo que você simulou no Wokwi roda <strong>sem mudanças</strong> no hardware real, com pequenas exceções (delays podem precisar ser calibrados, alguns sensores têm comportamento ligeiramente diferente). Comprar um Arduino UNO ou ESP32 e os componentes que simulou custa entre R$80 e R$300, dependendo do projeto. Vale a experiência.</p>
+    </section>
+
+    <footer class="doc-footer">
+      <div class="logo-mini">INTELI HACKATHON · STARTUP EM 12H</div>
+      <p style="margin-top: 6px;">Material de referência para uso durante o Hack Time do Dia 2. Disponível na Adalove.</p>
+    </footer>
+
+  </main>
+</div>
+
+
+<script>
+  // Fix âncoras dentro do iframe de prévia do Claude:
+  // intercepta cliques em links #ancora e faz scroll manual via JS,
+  // evitando que o navegador interprete como navegação externa.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
+</body>
+</html>
